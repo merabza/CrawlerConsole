@@ -4,17 +4,17 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="AppCliTools.CliParameters" Version="1.0.9832.22603" />
-    <PackageVersion Include="AppCliTools.CliParametersApiClientsEdit" Version="1.0.9832.22603" />
-    <PackageVersion Include="AppCliTools.CliParametersEdit" Version="1.0.9832.22603" />
-    <PackageVersion Include="AppCliTools.CliTools" Version="1.0.9832.22603" />
-    <PackageVersion Include="AppCliTools.LibDataInput" Version="1.0.9832.22603" />
-    <PackageVersion Include="CrawlerServiceShared.Contracts" Version="1.0.9831.30360" />
+    <PackageVersion Include="AppCliTools.CliParameters" Version="1.0.9832.26086" />
+    <PackageVersion Include="AppCliTools.CliParametersApiClientsEdit" Version="1.0.9832.26086" />
+    <PackageVersion Include="AppCliTools.CliParametersEdit" Version="1.0.9832.26086" />
+    <PackageVersion Include="AppCliTools.CliTools" Version="1.0.9832.26086" />
+    <PackageVersion Include="AppCliTools.LibDataInput" Version="1.0.9832.26086" />
+    <PackageVersion Include="CrawlerServiceShared.Contracts" Version="1.0.9832.25831" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
-    <PackageVersion Include="ParametersManagement.LibApiClientParameters" Version="1.0.9831.30410" />
-    <PackageVersion Include="ParametersManagement.LibDatabaseParameters" Version="1.0.9831.30410" />
-    <PackageVersion Include="ParametersManagement.LibFileParameters" Version="1.0.9831.30410" />
-    <PackageVersion Include="ParametersManagement.LibParameters" Version="1.0.9831.30410" />
+    <PackageVersion Include="ParametersManagement.LibApiClientParameters" Version="1.0.9832.25885" />
+    <PackageVersion Include="ParametersManagement.LibDatabaseParameters" Version="1.0.9832.25885" />
+    <PackageVersion Include="ParametersManagement.LibFileParameters" Version="1.0.9832.25885" />
+    <PackageVersion Include="ParametersManagement.LibParameters" Version="1.0.9832.25885" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.35.0.4138" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
@@ -23,7 +23,7 @@
     <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0" />
     <PackageVersion Include="System.CommandLine" Version="2.0.14" />
-    <PackageVersion Include="SystemTools.SerilogStuff" Version="1.0.9830.30861" />
-    <PackageVersion Include="SystemTools.SystemToolsShared" Version="1.0.9830.30861" />
+    <PackageVersion Include="SystemTools.SerilogStuff" Version="1.0.9832.25741" />
+    <PackageVersion Include="SystemTools.SystemToolsShared" Version="1.0.9832.25741" />
   </ItemGroup>
 </Project>
