@@ -1,6 +1,7 @@
 ﻿using System.Threading;
 using System.Threading.Tasks;
 using AppCliTools.LibDataInput;
+using AppCliTools.LibMenuInput;
 using CrawlerServiceShared.Contracts;
 using Microsoft.Extensions.Logging;
 using SystemTools.SharedKernel;
@@ -40,7 +41,10 @@ public sealed class RunBatchApiClientToolCommand : ApiClientToolAction
                 0);
         }
 
-        Result runBatchResult = await CrawlerServiceApiClient.RunBatch(_batchName, newPartsCreateLimit,
+        //რეჟიმი ყოველი გაშვებისას აირჩევა: ტექსტების მოქაჩვა ან ქართული სიტყვების დათვლა
+        ECrawlMode crawlMode = MenuInputer.InputFromEnumList("Crawl mode", ECrawlMode.CollectTexts);
+
+        Result runBatchResult = await CrawlerServiceApiClient.RunBatch(_batchName, crawlMode, newPartsCreateLimit,
             ProgressDelaySeconds, cancellationToken);
 
         if (runBatchResult.IsFailure)

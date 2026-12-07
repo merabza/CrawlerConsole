@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CrawlerConsoleData\CrawlerConsoleData.csproj" />
+    <ProjectReference Include="..\..\CrawlerServiceShared\CrawlerServiceShared.Contracts\CrawlerServiceShared.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -13,7 +14,6 @@
     <PackageReference Include="AppCliTools.CliParametersApiClientsEdit" />
     <PackageReference Include="AppCliTools.CliParametersEdit" />
     <PackageReference Include="AppCliTools.CliTools" />
-    <PackageReference Include="CrawlerServiceShared.Contracts" />
     <PackageReference Include="ParametersManagement.LibApiClientParameters" />
     <PackageReference Include="System.CommandLine" />
     <PackageReference Include="SystemTools.SerilogStuff" />

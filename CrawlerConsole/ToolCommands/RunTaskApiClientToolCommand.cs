@@ -1,6 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using AppCliTools.LibDataInput;
+using AppCliTools.LibMenuInput;
 using CrawlerServiceShared.Contracts;
 using Microsoft.Extensions.Logging;
 using SystemTools.SharedKernel;
@@ -42,11 +43,15 @@ public sealed class RunTaskApiClientToolCommand : ApiClientToolAction
                 0);
         }
 
+        //რეჟიმი ყოველი გაშვებისას აირჩევა: ტექსტების მოქაჩვა ან ქართული სიტყვების დათვლა
+        ECrawlMode crawlMode = MenuInputer.InputFromEnumList("Crawl mode", ECrawlMode.CollectTexts);
+
         Result runTaskResult = await CrawlerServiceApiClient.RunTask(
             new RunTaskRequest
             {
                 TaskName = _taskName,
                 NewPartsCreateLimit = newPartsCreateLimit,
+                CrawlMode = crawlMode,
                 ProgressDelaySeconds = ProgressDelaySeconds
             }, cancellationToken);
 

@@ -20,6 +20,8 @@ public sealed class HostCruder : Cruder
     {
         _apiClient = apiClient;
         FieldEditors.Add(new TextFieldEditor(nameof(HostDto.HostName)));
+        //აკრძალულ ჰოსტს სიტყვების დათვლის რეჟიმი არ მოქაჩავს
+        FieldEditors.Add(new BoolFieldEditor(nameof(HostDto.HostProhibited)));
     }
 
     protected override Dictionary<string, ItemData> GetCrudersDictionary()
@@ -60,6 +62,7 @@ public sealed class HostCruder : Cruder
         }
 
         host.HostName = newHost.HostName;
+        host.HostProhibited = newHost.HostProhibited;
 
         Result updateResult = await _apiClient.UpdateHost(host, cancellationToken);
         if (updateResult.IsFailure)
