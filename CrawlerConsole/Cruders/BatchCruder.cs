@@ -77,6 +77,8 @@ public sealed class BatchCruder : Cruder
         }
 
         batch.BatchName = newBatch.BatchName;
+        batch.IsOpen = newBatch.IsOpen;
+        batch.AutoCreateNextPart = newBatch.AutoCreateNextPart;
 
         Result updateResult = await _apiClient.UpdateBatch(batch, cancellationToken);
         if (updateResult.IsFailure)
@@ -93,7 +95,14 @@ public sealed class BatchCruder : Cruder
             return;
         }
 
-        Result<BatchDto> createResult = await _apiClient.CreateBatch(newBatch, cancellationToken);
+        //ჩანაწერი გასაღებით და სუფთა ობიექტით იქმნება. სახელის ველი არ არის: ახალ ჩანაწერს სახელი არ აქვს, rename-ის
+        //დროს (Remove + Add) კი ძველი სახელი და ძველი BatchId აქვს, ბაზა BatchId-ის ცხადად ჩასმას არ უშვებს
+        var batch = new BatchDto
+        {
+            BatchName = recordKey, IsOpen = newBatch.IsOpen, AutoCreateNextPart = newBatch.AutoCreateNextPart
+        };
+
+        Result<BatchDto> createResult = await _apiClient.CreateBatch(batch, cancellationToken);
         if (createResult.IsFailure)
         {
             createResult.Error.PrintErrorsOnConsole();

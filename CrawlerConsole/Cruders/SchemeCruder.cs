@@ -58,6 +58,7 @@ public sealed class SchemeCruder : Cruder
         }
 
         scheme.SchName = newScheme.SchName;
+        scheme.SchProhibited = newScheme.SchProhibited;
 
         Result updateResult = await _apiClient.UpdateScheme(scheme, cancellationToken);
         if (updateResult.IsFailure)
@@ -74,7 +75,11 @@ public sealed class SchemeCruder : Cruder
             return;
         }
 
-        Result<SchemeDto> createResult = await _apiClient.CreateScheme(newScheme, cancellationToken);
+        //ჩანაწერი გასაღებით და სუფთა ობიექტით იქმნება. სახელის ველი არ არის: ახალ ჩანაწერს სახელი არ აქვს, rename-ის
+        //დროს (Remove + Add) კი ძველი სახელი და ძველი SchId აქვს, ბაზა SchId-ის ცხადად ჩასმას არ უშვებს
+        var scheme = new SchemeDto { SchName = recordKey, SchProhibited = newScheme.SchProhibited };
+
+        Result<SchemeDto> createResult = await _apiClient.CreateScheme(scheme, cancellationToken);
         if (createResult.IsFailure)
         {
             createResult.Error.PrintErrorsOnConsole();

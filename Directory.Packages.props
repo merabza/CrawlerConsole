@@ -11,6 +11,8 @@
     <PackageVersion Include="AppCliTools.LibDataInput" Version="1.0.9836.33546" />
     <PackageVersion Include="CrawlerServiceShared.Contracts" Version="1.0.9832.25831" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageVersion Include="Moq" Version="4.21.0" />
     <PackageVersion Include="ParametersManagement.LibApiClientParameters" Version="1.0.9832.25885" />
     <PackageVersion Include="ParametersManagement.LibDatabaseParameters" Version="1.0.9832.25885" />
     <PackageVersion Include="ParametersManagement.LibFileParameters" Version="1.0.9832.25885" />
@@ -25,5 +27,7 @@
     <PackageVersion Include="System.CommandLine" Version="2.0.14" />
     <PackageVersion Include="SystemTools.SerilogStuff" Version="1.0.9832.25741" />
     <PackageVersion Include="SystemTools.SystemToolsShared" Version="1.0.9832.25741" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
   </ItemGroup>
 </Project>

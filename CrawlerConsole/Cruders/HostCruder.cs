@@ -79,7 +79,11 @@ public sealed class HostCruder : Cruder
             return;
         }
 
-        Result<HostDto> createResult = await _apiClient.CreateHost(newHost, cancellationToken);
+        //ახალი ჩანაწერი გასაღებით და სუფთა ობიექტით იქმნება: rename-ის დროს (Remove + Add) ჩანაწერს ძველი სახელი და
+        //ძველი HostId აქვს, ბაზა კი HostId-ის ცხადად ჩასმას არ უშვებს
+        var host = new HostDto { HostName = recordKey, HostProhibited = newHost.HostProhibited };
+
+        Result<HostDto> createResult = await _apiClient.CreateHost(host, cancellationToken);
         if (createResult.IsFailure)
         {
             createResult.Error.PrintErrorsOnConsole();
