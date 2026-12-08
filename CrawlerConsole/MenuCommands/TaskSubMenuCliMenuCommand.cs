@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Net.Http;
 using AppCliTools.CliMenu;
 using AppCliTools.CliMenu.CliMenuCommands;
 using AppCliTools.CliParameters.CliMenuCommands;
@@ -17,18 +16,15 @@ namespace CrawlerConsole.MenuCommands;
 public sealed class TaskSubMenuCliMenuCommand : CliMenuCommand
 {
     private readonly CrawlerServiceApiClient _apiClient;
-    private readonly IHttpClientFactory _httpClientFactory;
     private readonly ILogger _logger;
     private readonly IParametersManager _parametersManager;
     private readonly string _taskName;
 
     // ReSharper disable once ConvertToPrimaryConstructor
-    public TaskSubMenuCliMenuCommand(ILogger logger, IHttpClientFactory httpClientFactory,
-        IParametersManager parametersManager, CrawlerServiceApiClient apiClient, string taskName) : base(taskName,
-        EMenuAction.LoadSubMenu)
+    public TaskSubMenuCliMenuCommand(ILogger logger, IParametersManager parametersManager,
+        CrawlerServiceApiClient apiClient, string taskName) : base(taskName, EMenuAction.LoadSubMenu)
     {
         _logger = logger;
-        _httpClientFactory = httpClientFactory;
         _parametersManager = parametersManager;
         _apiClient = apiClient;
         _taskName = taskName;
@@ -51,9 +47,6 @@ public sealed class TaskSubMenuCliMenuCommand : CliMenuCommand
         taskSubMenuSet.AddMenuItem(editCommand);
 
         taskCruder.FillDetailsSubMenu(taskSubMenuSet, _taskName);
-
-        taskSubMenuSet.AddMenuItem(new TaskCliMenuCommand(_logger, _httpClientFactory, _apiClient, _parametersManager,
-            Name));
 
         taskSubMenuSet.AddMenuItem(new RunTaskCliMenuCommand(_logger, _apiClient, _parametersManager, _apiClient,
             Name));

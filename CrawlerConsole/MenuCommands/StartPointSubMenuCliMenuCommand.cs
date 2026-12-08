@@ -15,7 +15,7 @@ public sealed class StartPointSubMenuCliMenuCommand : CliMenuCommand
 
     // ReSharper disable once ConvertToPrimaryConstructor
     public StartPointSubMenuCliMenuCommand(CrawlerServiceApiClient apiClient, string taskName, string startPoint) :
-        base(taskName, EMenuAction.LoadSubMenu)
+        base(startPoint, EMenuAction.LoadSubMenu)
     {
         _apiClient = apiClient;
         _taskName = taskName;

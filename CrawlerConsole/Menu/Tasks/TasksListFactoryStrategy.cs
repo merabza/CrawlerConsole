@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Http;
 using AppCliTools.CliMenu;
 using CrawlerConsole.MenuCommands;
 using CrawlerServiceShared.Contracts;
@@ -14,7 +13,6 @@ namespace CrawlerConsole.Menu.Tasks;
 // ReSharper disable once ClassNeverInstantiated.Global
 public class TasksListFactoryStrategy(
     ILogger<TasksListFactoryStrategy> logger,
-    IHttpClientFactory httpClientFactory,
     IParametersManager parametersManager,
     CrawlerServiceApiClient apiClient) : IMenuCommandListFactoryStrategy
 {
@@ -23,7 +21,7 @@ public class TasksListFactoryStrategy(
         return apiClient.GetTasksList().GetAwaiter().GetResult().Match(tasks =>
         [
             .. tasks.OrderBy(o => o.TaskName).Select(task =>
-                new TaskSubMenuCliMenuCommand(logger, httpClientFactory, parametersManager, apiClient, task.TaskName))
+                new TaskSubMenuCliMenuCommand(logger, parametersManager, apiClient, task.TaskName))
         ], failure =>
         {
             failure.Error.PrintErrorsOnConsole();
