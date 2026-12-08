@@ -9,7 +9,7 @@
     <PackageVersion Include="AppCliTools.CliParametersEdit" Version="1.0.9836.33546" />
     <PackageVersion Include="AppCliTools.CliTools" Version="1.0.9836.33546" />
     <PackageVersion Include="AppCliTools.LibDataInput" Version="1.0.9836.33546" />
-    <PackageVersion Include="CrawlerServiceShared.Contracts" Version="1.0.9832.25831" />
+    <PackageVersion Include="CrawlerServiceShared.Contracts" Version="1.0.9838.24676" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
     <PackageVersion Include="Moq" Version="4.21.0" />
