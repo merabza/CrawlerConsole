@@ -14,10 +14,11 @@ namespace CrawlerConsole.Menu.Tasks;
 public class TasksListFactoryStrategy(
     ILogger<TasksListFactoryStrategy> logger,
     IParametersManager parametersManager,
-    CrawlerServiceApiClient apiClient) : IMenuCommandListFactoryStrategy
+    ManagementApiClientFactory apiClientFactory) : IMenuCommandListFactoryStrategy
 {
     public List<CliMenuCommand> CreateMenuCommandsList()
     {
+        CrawlerServiceApiClient apiClient = apiClientFactory.Create();
         return apiClient.GetTasksList().GetAwaiter().GetResult().Match(tasks =>
         [
             .. tasks.OrderBy(o => o.TaskName).Select(task =>

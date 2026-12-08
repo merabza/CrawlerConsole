@@ -3,7 +3,6 @@ using AppCliTools.CliMenu;
 using AppCliTools.CliParameters.CliMenuCommands;
 using CrawlerConsole.Cruders;
 using CrawlerConsoleData.Models;
-using CrawlerServiceShared.Contracts;
 using Microsoft.Extensions.Logging;
 using ParametersManagement.LibParameters;
 
@@ -14,13 +13,13 @@ public class BatchListCliMenuCommandFactoryStrategy(
     ILogger<BatchListCliMenuCommandFactoryStrategy> logger,
     IHttpClientFactory httpClientFactory,
     IParametersManager parametersManager,
-    CrawlerServiceApiClient apiClient) : IMenuCommandFactoryStrategy
+    ManagementApiClientFactory apiClientFactory) : IMenuCommandFactoryStrategy
 {
     public CliMenuCommand CreateMenuCommand()
     {
         var parameters = (CrawlerConsoleParameters)parametersManager.Parameters;
         //პაკეტების რედაქტორი
-        var batchCruder = new BatchCruder(logger, httpClientFactory, parameters, apiClient);
+        var batchCruder = new BatchCruder(logger, httpClientFactory, parameters, apiClientFactory.Create());
         //"Batches"
         return new CruderListCliMenuCommand(batchCruder);
     }

@@ -1,4 +1,3 @@
-using System.Net.Http;
 using AppCliTools.CliMenu;
 using AppCliTools.CliTools.Services.MenuBuilder;
 using CrawlerConsole.Menu.Batches;
@@ -7,9 +6,7 @@ using CrawlerConsole.Menu.Hosts;
 using CrawlerConsole.Menu.Schemes;
 using CrawlerConsole.Menu.Tasks;
 using CrawlerConsoleData.Models;
-using CrawlerServiceShared.Contracts;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using ParametersManagement.LibParameters;
 using ParametersManagement.LibParameters.DependencyInjection;
 using Serilog.Events;
@@ -23,30 +20,23 @@ public static class CrawlerServices
     public static IServiceCollection AddServices(this IServiceCollection services, string appName,
         CrawlerConsoleParameters par, string parametersFileName)
     {
-        //მენეჯმენტის (CRUD) ოპერაციებზე დამოკიდებული სერვისები ემატება მხოლოდ მაშინ, თუ მითითებულია
-        //მენეჯმენტის ApiClient-ი (Server). წინააღმდეგ შემთხვევაში პროგრამა მაინც უნდა გაეშვას,
-        //რომ მომხმარებელმა შეძლოს შესაბამისი პარამეტრების შეყვანა.
-        if (ManagementApiClientResolver.TryResolve(par, out string server, out string? apiKey))
-        {
-            // @formatter:off
-            services
-                .AddScoped(sp => new CrawlerServiceApiClient(
-                    sp.GetRequiredService<ILogger<CrawlerServiceApiClient>>(),
-                    sp.GetRequiredService<IHttpClientFactory>(), server, apiKey, true))
-
-                //მენიუს სტრატეგიები, რომლებიც მონაცემთა ბაზას CrawlerService-ის გავლით იყენებენ
-                .AddTransient<IMenuCommandFactoryStrategy, HostListCliMenuCommandFactoryStrategy>()
-                .AddTransient<IMenuCommandFactoryStrategy, SchemeListCliMenuCommandFactoryStrategy>()
-                .AddTransient<IMenuCommandFactoryStrategy, BatchListCliMenuCommandFactoryStrategy>()
-                .AddTransient<IMenuCommandFactoryStrategy, NewTaskCliMenuCommandFactoryStrategy>()
-                .AddTransient<IMenuCommandListFactoryStrategy, TasksListFactoryStrategy>();
-            // @formatter:on
-        }
-
         // @formatter:off
         services
             .AddSerilogLoggerService(LogEventLevel.Warning, appName, par.LogFolder)
             .AddHttpClient()
+
+            //მენეჯმენტის ApiClient-ი მიმდინარე პარამეტრებით იქმნება, რომ ManagementApiClientName-ის შეცვლისას
+            //პროგრამა გადატვირთვის გარეშე გადაერთოს შესაბამის სერვერზე
+            .AddSingleton<ManagementApiClientFactory>()
+
+            //მენიუს სტრატეგიები, რომლებიც მონაცემთა ბაზას CrawlerService-ის გავლით იყენებენ. რეგისტრირდება ყოველთვის:
+            //მთავარ მენიუში მათ CrawlerMenuBuilder მხოლოდ მაშინ ამატებს, როცა მენეჯმენტის სერვერი მითითებულია და პასუხობს.
+            //ასე მომხმარებელს შეუძლია პროგრამის გაშვების შემდეგ შეიყვანოს ან შეცვალოს შესაბამისი პარამეტრები
+            .AddTransient<IMenuCommandFactoryStrategy, HostListCliMenuCommandFactoryStrategy>()
+            .AddTransient<IMenuCommandFactoryStrategy, SchemeListCliMenuCommandFactoryStrategy>()
+            .AddTransient<IMenuCommandFactoryStrategy, BatchListCliMenuCommandFactoryStrategy>()
+            .AddTransient<IMenuCommandFactoryStrategy, NewTaskCliMenuCommandFactoryStrategy>()
+            .AddTransient<IMenuCommandListFactoryStrategy, TasksListFactoryStrategy>()
 
             //მენიუს სტრატეგიები, რომლებიც სერვისზე არ არიან დამოკიდებული და ყოველთვის ხელმისაწვდომია
             .AddTransient<IMenuCommandFactoryStrategy, CrawlerParametersEditorCliMenuCommandFactoryStrategy>()

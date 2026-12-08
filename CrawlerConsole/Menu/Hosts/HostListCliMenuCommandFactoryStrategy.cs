@@ -1,17 +1,17 @@
 using AppCliTools.CliMenu;
 using AppCliTools.CliParameters.CliMenuCommands;
 using CrawlerConsole.Cruders;
-using CrawlerServiceShared.Contracts;
 
 namespace CrawlerConsole.Menu.Hosts;
 
 // ReSharper disable once ClassNeverInstantiated.Global
-public class HostListCliMenuCommandFactoryStrategy(CrawlerServiceApiClient apiClient) : IMenuCommandFactoryStrategy
+public class HostListCliMenuCommandFactoryStrategy(ManagementApiClientFactory apiClientFactory)
+    : IMenuCommandFactoryStrategy
 {
     public CliMenuCommand CreateMenuCommand()
     {
         //ჰოსტების რედაქტორი
-        var hostCruder = new HostCruder(apiClient);
+        var hostCruder = new HostCruder(apiClientFactory.Create());
         //"Hosts"
         return new CruderListCliMenuCommand(hostCruder);
     }

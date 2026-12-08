@@ -1,16 +1,16 @@
 using AppCliTools.CliMenu;
 using AppCliTools.CliParameters.CliMenuCommands;
 using CrawlerConsole.Cruders;
-using CrawlerServiceShared.Contracts;
 
 namespace CrawlerConsole.Menu.Schemes;
 
 // ReSharper disable once ClassNeverInstantiated.Global
-public class SchemeListCliMenuCommandFactoryStrategy(CrawlerServiceApiClient apiClient) : IMenuCommandFactoryStrategy
+public class SchemeListCliMenuCommandFactoryStrategy(ManagementApiClientFactory apiClientFactory)
+    : IMenuCommandFactoryStrategy
 {
     public CliMenuCommand CreateMenuCommand()
     {
-        var schemeCruder = new SchemeCruder(apiClient);
+        var schemeCruder = new SchemeCruder(apiClientFactory.Create());
         return new CruderListCliMenuCommand(schemeCruder);
     }
 }

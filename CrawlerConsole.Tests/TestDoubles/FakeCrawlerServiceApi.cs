@@ -7,10 +7,13 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using CrawlerConsoleData.Models;
 using CrawlerServiceShared.Contracts;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Moq.Protected;
+using ParametersManagement.LibParameters;
 
 namespace CrawlerConsole.Tests.TestDoubles;
 
@@ -50,6 +53,13 @@ internal sealed class FakeCrawlerServiceApi : IDisposable
         return new CrawlerServiceApiClient(logger, _httpClientFactory.Object, Server, null, false);
     }
 
+    //The clients it creates send to the servers of the parameters' api clients, and this fake answers every server
+    public ManagementApiClientFactory CreateManagementApiClientFactory(CrawlerConsoleParameters parameters)
+    {
+        return new ManagementApiClientFactory(NullLoggerFactory.Instance, _httpClientFactory.Object,
+            new ParametersManager(null, parameters));
+    }
+
     public void RespondWith<T>(HttpMethod method, string path, T value)
     {
         _answers[(method, path)] = (HttpStatusCode.OK, JsonSerializer.Serialize(value));
@@ -75,7 +85,8 @@ internal sealed class FakeCrawlerServiceApi : IDisposable
     {
         Uri uri = request.RequestUri!;
         string? body = request.Content is null ? null : await request.Content.ReadAsStringAsync(cancellationToken);
-        Requests.Add(new RecordedRequest(request.Method, uri.AbsolutePath, uri.Query, body));
+        Requests.Add(new RecordedRequest(request.Method, uri.AbsolutePath, uri.Query, body,
+            uri.GetLeftPart(UriPartial.Authority)));
 
         //a request without a prepared answer is not found
         (HttpStatusCode statusCode, string answerBody) =
