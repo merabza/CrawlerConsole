@@ -4,19 +4,19 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="AppCliTools.CliParameters" Version="1.0.9839.34064" />
-    <PackageVersion Include="AppCliTools.CliParametersApiClientsEdit" Version="1.0.9839.34064" />
-    <PackageVersion Include="AppCliTools.CliParametersEdit" Version="1.0.9839.34064" />
-    <PackageVersion Include="AppCliTools.CliTools" Version="1.0.9839.34064" />
-    <PackageVersion Include="AppCliTools.LibDataInput" Version="1.0.9839.34064" />
+    <PackageVersion Include="AppCliTools.CliParameters" Version="1.0.9840.39914" />
+    <PackageVersion Include="AppCliTools.CliParametersApiClientsEdit" Version="1.0.9840.39914" />
+    <PackageVersion Include="AppCliTools.CliParametersEdit" Version="1.0.9840.39914" />
+    <PackageVersion Include="AppCliTools.CliTools" Version="1.0.9840.39914" />
+    <PackageVersion Include="AppCliTools.LibDataInput" Version="1.0.9840.39914" />
     <PackageVersion Include="CrawlerServiceShared.Contracts" Version="1.0.9840.38443" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="Moq" Version="4.21.0" />
-    <PackageVersion Include="ParametersManagement.LibApiClientParameters" Version="1.0.9839.33945" />
-    <PackageVersion Include="ParametersManagement.LibDatabaseParameters" Version="1.0.9839.33945" />
-    <PackageVersion Include="ParametersManagement.LibFileParameters" Version="1.0.9839.33945" />
-    <PackageVersion Include="ParametersManagement.LibParameters" Version="1.0.9839.33945" />
+    <PackageVersion Include="ParametersManagement.LibApiClientParameters" Version="1.0.9840.39810" />
+    <PackageVersion Include="ParametersManagement.LibDatabaseParameters" Version="1.0.9840.39810" />
+    <PackageVersion Include="ParametersManagement.LibFileParameters" Version="1.0.9840.39810" />
+    <PackageVersion Include="ParametersManagement.LibParameters" Version="1.0.9840.39810" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
