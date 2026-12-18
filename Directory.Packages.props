@@ -4,11 +4,11 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="AppCliTools.CliParameters" Version="1.0.9848.22889" />
-    <PackageVersion Include="AppCliTools.CliParametersApiClientsEdit" Version="1.0.9848.22889" />
-    <PackageVersion Include="AppCliTools.CliParametersEdit" Version="1.0.9848.22889" />
-    <PackageVersion Include="AppCliTools.CliTools" Version="1.0.9848.22889" />
-    <PackageVersion Include="AppCliTools.LibDataInput" Version="1.0.9848.22889" />
+    <PackageVersion Include="AppCliTools.CliParameters" Version="1.0.9848.24589" />
+    <PackageVersion Include="AppCliTools.CliParametersApiClientsEdit" Version="1.0.9848.24589" />
+    <PackageVersion Include="AppCliTools.CliParametersEdit" Version="1.0.9848.24589" />
+    <PackageVersion Include="AppCliTools.CliTools" Version="1.0.9848.24589" />
+    <PackageVersion Include="AppCliTools.LibDataInput" Version="1.0.9848.24589" />
     <PackageVersion Include="CrawlerServiceShared.Contracts" Version="1.0.9840.38443" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
